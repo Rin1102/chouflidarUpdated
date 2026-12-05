@@ -4,10 +4,12 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
 import com.google.android.material.navigation.NavigationView;
@@ -24,6 +26,24 @@ public class AcceuilActivity extends AppCompatActivity {
         // Initialize DrawerLayout and NavigationView
         drawerLayout = findViewById(R.id.drawer_layout);
         NavigationView navigationView = findViewById(R.id.navigation_view);
+
+        // Click top logo to open Navigation Drawer
+        ImageView logoImage = findViewById(R.id.logo_image);
+        if (logoImage != null) {
+            logoImage.setOnClickListener(v -> drawerLayout.openDrawer(GravityCompat.START));
+        }
+
+        // Logout Button
+        ImageView buttonLogout = findViewById(R.id.button_logout);
+        if (buttonLogout != null) {
+            buttonLogout.setOnClickListener(v -> {
+                Toast.makeText(AcceuilActivity.this, getString(R.string.logout_success), Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(AcceuilActivity.this, SignInActivity.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+                finish();
+            });
+        }
 
         // Initialize and handle the Homestead button click
         Button buttonHomestead = findViewById(R.id.buttonHomestead);

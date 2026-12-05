@@ -35,6 +35,9 @@
             android:id="@+id/fullName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_champ"
+            android:padding="12dp"
             android:hint="@string/enter_your_full_name"
             android:inputType="textPersonName" />
 
@@ -49,6 +52,9 @@
             android:id="@+id/birthday"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_champ"
+            android:padding="12dp"
             android:hint="@string/birthday_hint"
             android:focusable="false"
             android:onClick="showDatePicker" />
@@ -64,6 +70,9 @@
             android:id="@+id/cin"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_champ"
+            android:padding="12dp"
             android:hint="@string/enter_your_cin"
             android:inputType="number"
             android:maxLength="8" />
@@ -79,6 +88,9 @@
             android:id="@+id/email"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_champ"
+            android:padding="12dp"
             android:hint="@string/enter_your_email"
             android:inputType="textEmailAddress" />
 
@@ -93,6 +105,9 @@
             android:id="@+id/password"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/bg_champ"
+            android:padding="12dp"
             android:hint="@string/enter_your_password"
             android:inputType="textPassword" />
 

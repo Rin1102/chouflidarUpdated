@@ -3,26 +3,48 @@ package chouflidar;
 import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
+import android.util.Patterns;
 import android.view.View;
 import android.widget.DatePicker;
 import android.widget.EditText;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
+
 import java.util.Calendar;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class SignUpActivity extends AppCompatActivity {
 
+    private EditText fullNameField;
+    private EditText cinField;
+    private EditText emailField;
+    private EditText passwordField;
     private EditText birthdayField;
+    private RadioGroup genderGroup;
+
+    private DatabaseHelper db;
+    private final ExecutorService io = Executors.newSingleThreadExecutor();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_sign_up);
 
+        db = new DatabaseHelper(this);
+
+        fullNameField = findViewById(R.id.fullName);
+        cinField = findViewById(R.id.cin);
+        emailField = findViewById(R.id.email);
+        passwordField = findViewById(R.id.password);
         birthdayField = findViewById(R.id.birthday);
+        genderGroup = findViewById(R.id.genderGroup);
     }
 
-    // Show a date picker dialog when the birthday field is clicked
     public void showDatePicker(View view) {
         final Calendar calendar = Calendar.getInstance();
         int year = calendar.get(Calendar.YEAR);
@@ -31,55 +53,94 @@ public class SignUpActivity extends AppCompatActivity {
 
         DatePickerDialog datePickerDialog = new DatePickerDialog(
                 this,
-                new DatePickerDialog.OnDateSetListener() {
-                    @Override
-                    public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
-                        String date = String.format("%02d/%02d/%04d", dayOfMonth, month + 1, year);
-                        birthdayField.setText(date);
-                    }
+                (DatePicker datePicker, int selectedYear, int selectedMonth, int dayOfMonth) -> {
+                    String date = String.format("%02d/%02d/%04d", dayOfMonth, selectedMonth + 1, selectedYear);
+                    birthdayField.setText(date);
                 },
                 year, month, day
         );
         datePickerDialog.show();
     }
 
-    // Handle registration logic
-    public void registerUser(View view) {
-        // Collect user input from EditText fields
-        EditText fullName = findViewById(R.id.fullName);
-        EditText cin = findViewById(R.id.cin);
-        EditText email = findViewById(R.id.email);
-        EditText password = findViewById(R.id.password);
+    private boolean valider() {
+        boolean valid = true;
+        String name = fullNameField.getText().toString().trim();
+        String cinValue = cinField.getText().toString().trim();
+        String emailValue = emailField.getText().toString().trim();
+        String passwordValue = passwordField.getText().toString().trim();
+        String birthdayValue = birthdayField.getText().toString().trim();
 
-        String name = fullName.getText().toString().trim();
-        String cinValue = cin.getText().toString().trim();
-        String emailValue = email.getText().toString().trim();
-        String passwordValue = password.getText().toString().trim();
-
-        // Validate that fields are not empty
-        if (name.isEmpty() || cinValue.isEmpty() || emailValue.isEmpty() || passwordValue.isEmpty()) {
-            Toast.makeText(this, getString(R.string.please_fill_all_fields), Toast.LENGTH_SHORT).show();
-            return;
+        if (name.isEmpty()) {
+            fullNameField.setError(getString(R.string.please_fill_all_fields));
+            valid = false;
+        }
+        if (cinValue.isEmpty() || cinValue.length() != 8) {
+            cinField.setError(getString(R.string.cin_must_be_8_digits));
+            valid = false;
+        }
+        if (emailValue.isEmpty() || !Patterns.EMAIL_ADDRESS.matcher(emailValue).matches()) {
+            emailField.setError(getString(R.string.invalid_email_format));
+            valid = false;
+        }
+        if (passwordValue.isEmpty()) {
+            passwordField.setError(getString(R.string.please_fill_all_fields));
+            valid = false;
+        }
+        if (birthdayValue.isEmpty()) {
+            birthdayField.setError(getString(R.string.please_fill_all_fields));
+            valid = false;
         }
 
-        // Validate CIN length (e.g. 8 digits)
-        if (cinValue.length() != 8) {
-            Toast.makeText(this, getString(R.string.cin_must_be_8_digits), Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        // Show success message
-        Toast.makeText(this, getString(R.string.registration_successful), Toast.LENGTH_SHORT).show();
-
-        // Redirect to SignInActivity
-        Intent intent = new Intent(SignUpActivity.this, SignInActivity.class);
-        startActivity(intent);
-        finish();
+        return valid;
     }
 
-    // Navigate to the Sign-In page
+    public void registerUser(View view) {
+        if (!valider()) {
+            return;
+        }
+
+        String name = fullNameField.getText().toString().trim();
+        String cinValue = cinField.getText().toString().trim();
+        String emailValue = emailField.getText().toString().trim();
+        String passwordValue = passwordField.getText().toString().trim();
+        String birthdayValue = birthdayField.getText().toString().trim();
+
+        int selectedGenderId = genderGroup.getCheckedRadioButtonId();
+        RadioButton selectedRadio = findViewById(selectedGenderId);
+        String genderValue = (selectedRadio != null) ? selectedRadio.getText().toString() : "Male";
+
+        io.execute(() -> {
+            try {
+                long newId = db.ajouterUtilisateur(name, cinValue, emailValue, passwordValue, birthdayValue, genderValue);
+                runOnUiThread(() -> {
+                    if (!isFinishing() && !isDestroyed()) {
+                        if (newId != -1) {
+                            Toast.makeText(this, getString(R.string.registration_successful), Toast.LENGTH_SHORT).show();
+                            Intent intent = new Intent(SignUpActivity.this, SignInActivity.class);
+                            startActivity(intent);
+                            finish();
+                        } else {
+                            Toast.makeText(this, getString(R.string.db_error), Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                });
+            } catch (RuntimeException e) {
+                Log.e("SQLiteTP", "Erreur insertion utilisateur", e);
+            }
+        });
+    }
+
     public void goToSignIn(View view) {
         Intent intent = new Intent(this, SignInActivity.class);
         startActivity(intent);
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (db != null) {
+            io.execute(() -> db.close());
+            io.shutdown();
+        }
     }
 }

@@ -4,13 +4,17 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:background="@color/warm_brown"
-    android:padding="16dp">
+    android:background="@color/bg_cream"
+    android:paddingStart="12dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp">
 
     <ImageView
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:layout_gravity="left"
-        android:src="@drawable/logo" />
+        android:layout_width="85dp"
+        android:layout_height="85dp"
+        android:layout_gravity="start"
+        android:src="@drawable/logo_chouf"
+        android:contentDescription="@string/app_logo" />
 
 </LinearLayout>

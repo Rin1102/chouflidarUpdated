@@ -30,6 +30,9 @@
         android:id="@+id/signInEmail"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_champ"
+        android:padding="12dp"
         android:hint="@string/enter_your_email"
         android:inputType="textEmailAddress" />
 
@@ -44,6 +47,9 @@
         android:id="@+id/signInPassword"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_champ"
+        android:padding="12dp"
         android:hint="@string/enter_your_password"
         android:inputType="textPassword" />
 
