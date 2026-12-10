@@ -15,7 +15,7 @@
         android:orientation="vertical"
         android:padding="12dp">
 
-        <!-- Photo -->
+
         <ImageView
             android:id="@+id/cardImageView"
             android:layout_width="match_parent"
@@ -24,7 +24,7 @@
             android:src="@drawable/rent"
             android:contentDescription="@string/app_logo" />
 
-        <!-- Location -->
+
         <TextView
             android:id="@+id/cardLocation"
             android:layout_width="match_parent"
@@ -34,7 +34,6 @@
             android:textSize="14sp"
             android:textStyle="bold" />
 
-        <!-- Price -->
         <TextView
             android:id="@+id/cardPrice"
             android:layout_width="match_parent"
@@ -43,7 +42,7 @@
             android:textColor="@color/black"
             android:textSize="14sp" />
 
-        <!-- Description -->
+
         <TextView
             android:id="@+id/cardDescription"
             android:layout_width="match_parent"
@@ -52,7 +51,7 @@
             android:textColor="@color/black"
             android:textSize="13sp" />
 
-        <!-- Rent Button (Row 1) -->
+
         <Button
             android:id="@+id/cardRentButton"
             android:layout_width="match_parent"
@@ -64,7 +63,7 @@
             android:textSize="12sp"
             android:textStyle="bold" />
 
-        <!-- Owner Action Buttons (Row 2) -->
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -73,7 +72,7 @@
             android:weightSum="2"
             android:layout_marginTop="4dp">
 
-            <!-- Edit Button (Requires Owner CIN) -->
+
             <Button
                 android:id="@+id/cardEditButton"
                 android:layout_width="0dp"
@@ -86,7 +85,7 @@
                 android:textSize="11sp"
                 android:textStyle="bold" />
 
-            <!-- Delete Button (Requires Owner CIN) -->
+
             <Button
                 android:id="@+id/cardDeleteButton"
                 android:layout_width="0dp"

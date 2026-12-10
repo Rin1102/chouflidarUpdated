@@ -2,9 +2,9 @@
 <resources>
     <string name="app_name">Chouflidar</string>
 
-    <!-- Navigation & Titles -->
+
     <string name="rent">Locations</string>
-    <string name="homesteads">Propriétés</string>
+    <string name="homesteads">Propriétaire </string>
     <string name="binome">Binome</string>
     <string name="sign_in">Sign In</string>
     <string name="sign_up">Sign Up</string>
@@ -16,8 +16,6 @@
     <string name="add_desc">Add</string>
     <string name="logout">Déconnexion</string>
 
-    <!-- Form Labels & Hints -->
-    <string name="email">Email</string>
     <string name="email_label">Email</string>
     <string name="enter_your_email">Enter your email</string>
     <string name="password_label">Password</string>
@@ -61,43 +59,28 @@
     <string name="select_photo">Choisir une photo (obligatoire)</string>
     <string name="photo_label">Photo du logement</string>
 
-    <!-- Binome Details -->
-    <string name="binome_sirine_info">Full name: Sirine BOUCHNAK\nAge: 20\nEmail: sirine@mail.com</string>
-    <string name="binome_meryem_info">Full name: Meryem FEKIH\nAge: 20\nEmail: meryem@mail.com</string>
-    <string name="binome_tayssir_info">Full name: Tayssir JALLOUL\nAge: 20\nEmail: tayssir@mail.com</string>
+    <string name="binome_sirine_info">Full name: Sirine BOUCHNAK\nAge: 22\nEmail: sirine@mail.com</string>
+    <string name="binome_meryem_info">Full name: Meryem FEKIH\nAge: 22\nEmail: meryem@mail.com</string>
+    <string name="binome_tayssir_info">Full name: Tayssir JALLOUL\nAge: 23\nEmail: tayssir@mail.com</string>
 
-    <!-- Messages & Toasts -->
     <string name="please_fill_all_fields">Please fill in all fields</string>
     <string name="welcome_toast">Welcome!</string>
     <string name="cin_must_be_8_digits">CIN must be 8 digits</string>
     <string name="registration_successful">Registration successful!</string>
-    <string name="unknown_selection">Unknown selection</string>
-    <string name="rent_selected">Rent selected</string>
-    <string name="binome_selected">Binome selected</string>
-    <string name="submitted_msg">Submitted: %1$s, %2$s, %3$s, Rooms: %4$s</string>
-    <string name="phone_number_default">20xxxxxx</string>
+    <string name="phone_number_default">95035489</string>
     <string name="no_houses_msg">Aucun logement disponible. Cliquez sur \'+\' pour en ajouter.</string>
     <string name="logout_success">Déconnecté avec succès</string>
 
-    <!-- Database & CRUD UI Strings -->
-    <string name="id_hint">ID (pour modifier/supprimer)</string>
     <string name="update">Modifier Logement</string>
     <string name="delete">Supprimer</string>
     <string name="edit">Modifier</string>
     <string name="list_records">Afficher la Liste</string>
-    <string name="confirm_delete_title">Confirmation de suppression</string>
-    <string name="confirm_delete_msg">Voulez-vous vraiment supprimer cet enregistrement ?</string>
-    <string name="yes">Oui</string>
-    <string name="no">Non</string>
     <string name="invalid_email_format">Format email invalide</string>
-    <string name="invalid_id">ID invalide (> 0 requis)</string>
-    <string name="id_not_found">ID non trouve</string>
     <string name="deleted_success">Suppression effectuee avec succes</string>
     <string name="updated_success">Modification effectuee avec succes</string>
     <string name="inserted_success">Enregistrement effectue avec succes</string>
     <string name="db_error">Erreur de base de donnees</string>
 
-    <!-- Owner Security Verification Strings -->
     <string name="owner_verification">Vérification du propriétaire</string>
     <string name="enter_cin_to_delete">Entrez votre CIN pour supprimer ce logement :</string>
     <string name="enter_cin_to_edit">Entrez votre CIN pour modifier ce logement :</string>

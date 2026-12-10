@@ -1,37 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
+<androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_welcome">
 
-    <!-- Welcome Background -->
     <ImageView
         android:id="@+id/welcomeImage"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_width="432dp"
+        android:layout_height="982dp"
+        android:contentDescription="@string/welcome_screen_desc"
         android:scaleType="centerCrop"
         android:src="@drawable/welcome"
-        android:contentDescription="@string/welcome_screen_desc" />
+        app:layout_constraintBottom_toTopOf="@id/getStarted"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.523"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.503" />
 
-    <!-- Get Started Button -->
     <androidx.appcompat.widget.AppCompatButton
         android:id="@+id/getStarted"
         android:layout_width="250dp"
         android:layout_height="58dp"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:layout_marginBottom="35dp"
+        android:layout_marginBottom="16dp"
         android:background="@drawable/btn_welcome"
         android:elevation="8dp"
         android:gravity="center"
+        android:onClick="goToSignUp"
         android:text="@string/lets_get_started"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="18sp"
         android:textStyle="bold"
-        android:onClick="goToSignUp"
-        android:clickable="true"
-        android:focusable="true" />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.559"
+        app:layout_constraintStart_toStartOf="parent" />
 
-</RelativeLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

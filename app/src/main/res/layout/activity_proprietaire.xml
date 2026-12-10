@@ -6,7 +6,7 @@
     android:orientation="vertical"
     android:background="@color/bg_cream">
 
-    <!-- Top Toolbar with Back Arrow -->
+
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
@@ -41,7 +41,7 @@
                 android:gravity="center"
                 android:paddingBottom="16dp" />
 
-            <!-- CIN -->
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -55,7 +55,7 @@
                 android:background="@drawable/bg_champ"
                 android:padding="12dp" />
 
-            <!-- Price and Surface -->
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -85,7 +85,7 @@
                     android:padding="12dp" />
             </LinearLayout>
 
-            <!-- Description -->
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -101,7 +101,7 @@
                 android:background="@drawable/bg_champ"
                 android:padding="12dp" />
 
-            <!-- Postulation Date -->
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -117,7 +117,7 @@
                 android:background="@drawable/bg_champ"
                 android:padding="12dp" />
 
-            <!-- Number of Rooms -->
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -151,7 +151,7 @@
                     android:text="@string/_4" />
             </RadioGroup>
 
-            <!-- Phone Number -->
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -166,7 +166,7 @@
                 android:background="@drawable/bg_champ"
                 android:padding="12dp" />
 
-            <!-- City -->
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -181,7 +181,7 @@
                 android:background="@drawable/bg_champ"
                 android:padding="12dp" />
 
-            <!-- Photo Section -->
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -207,7 +207,7 @@
                 android:contentDescription="@string/photo_label"
                 android:visibility="gone" />
 
-            <!-- Submit Button -->
+
             <Button
                 android:id="@+id/buttonSubmit"
                 android:layout_width="match_parent"
@@ -217,7 +217,7 @@
                 android:text="@string/submit"
                 android:textColor="@color/white" />
 
-            <!-- List Button -->
+
             <Button
                 android:id="@+id/buttonList"
                 android:layout_width="match_parent"

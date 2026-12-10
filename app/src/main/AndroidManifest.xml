@@ -13,7 +13,7 @@
         android:theme="@style/Theme.Chouflidar"
         tools:targetApi="31">
 
-        <!-- Welcome Activity: The entry point of your app -->
+
         <activity
             android:name=".WelcomeActivity"
             android:exported="true">
@@ -23,12 +23,12 @@
             </intent-filter>
         </activity>
 
-        <!-- Sign-Up Activity -->
+
         <activity
             android:name=".SignUpActivity"
             android:exported="true" />
 
-        <!-- Sign-In Activity -->
+
         <activity
             android:name=".SignInActivity"
             android:exported="true" />
@@ -36,7 +36,7 @@
             android:name=".AcceuilActivity"
             android:exported="true" />
         <activity
-            android:name=".HomesteadActivity"
+            android:name=".ProprietaireActivity"
             android:exported="true" />
         <activity
             android:name=".Binome"

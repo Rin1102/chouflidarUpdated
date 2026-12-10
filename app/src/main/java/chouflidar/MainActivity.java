@@ -10,8 +10,8 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.GridLayout;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -26,7 +26,7 @@ import java.util.concurrent.Executors;
 
 public class MainActivity extends AppCompatActivity {
 
-    private GridLayout gridLayout;
+    private LinearLayout gridLayout;
     private DatabaseHelper db;
     private final ExecutorService io = Executors.newSingleThreadExecutor();
 
@@ -45,7 +45,7 @@ public class MainActivity extends AppCompatActivity {
 
         FloatingActionButton addHouseButton = findViewById(R.id.add_house_button);
         addHouseButton.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, HomesteadActivity.class);
+            Intent intent = new Intent(MainActivity.this, ProprietaireActivity.class);
             startActivity(intent);
         });
     }
@@ -71,18 +71,27 @@ public class MainActivity extends AppCompatActivity {
                             emptyText.setTextColor(getResources().getColor(R.color.black, getTheme()));
                             emptyText.setTextSize(16);
                             emptyText.setPadding(20, 40, 20, 40);
-
-                            GridLayout.LayoutParams emptyParams = new GridLayout.LayoutParams();
-                            emptyParams.columnSpec = GridLayout.spec(0, 2);
-                            emptyText.setLayoutParams(emptyParams);
-
                             gridLayout.addView(emptyText);
                             return;
                         }
 
                         LayoutInflater inflater = LayoutInflater.from(this);
-                        for (DatabaseHelper.Logement item : logements) {
-                            View cardView = inflater.inflate(R.layout.item_house_card, gridLayout, false);
+                        LinearLayout currentRow = null;
+
+                        for (int i = 0; i < logements.size(); i++) {
+                            DatabaseHelper.Logement item = logements.get(i);
+
+                            if (i % 2 == 0) {
+                                currentRow = new LinearLayout(this);
+                                currentRow.setOrientation(LinearLayout.HORIZONTAL);
+                                currentRow.setLayoutParams(new LinearLayout.LayoutParams(
+                                        LinearLayout.LayoutParams.MATCH_PARENT,
+                                        LinearLayout.LayoutParams.WRAP_CONTENT
+                                ));
+                                gridLayout.addView(currentRow);
+                            }
+
+                            View cardView = inflater.inflate(R.layout.item_house_card, currentRow, false);
 
                             ImageView imageView = cardView.findViewById(R.id.cardImageView);
                             TextView locationText = cardView.findViewById(R.id.cardLocation);
@@ -108,7 +117,7 @@ public class MainActivity extends AppCompatActivity {
 
                             rentBtn.setOnClickListener(v -> dialPhoneNumber(item.phoneNumber));
 
-                            // Verification flow for Edit: Only owner with matching CIN can edit
+
                             editBtn.setOnClickListener(v -> {
                                 AlertDialog.Builder builder = new AlertDialog.Builder(this);
                                 builder.setTitle(getString(R.string.owner_verification));
@@ -124,7 +133,7 @@ public class MainActivity extends AppCompatActivity {
                                 builder.setPositiveButton(getString(R.string.edit), (dialog, which) -> {
                                     String enteredCin = cinInput.getText().toString().trim();
                                     if (enteredCin.equals(item.cin)) {
-                                        Intent intent = new Intent(MainActivity.this, HomesteadActivity.class);
+                                        Intent intent = new Intent(MainActivity.this, ProprietaireActivity.class);
                                         intent.putExtra("EXTRA_EDIT_ID", item.id);
                                         intent.putExtra("EXTRA_CIN", item.cin);
                                         intent.putExtra("EXTRA_PRICE", item.price);
@@ -144,7 +153,6 @@ public class MainActivity extends AppCompatActivity {
                                 builder.show();
                             });
 
-                            // Verification flow for Delete: Only owner with matching CIN can delete
                             deleteBtn.setOnClickListener(v -> {
                                 AlertDialog.Builder builder = new AlertDialog.Builder(this);
                                 builder.setTitle(getString(R.string.owner_verification));
@@ -186,15 +194,17 @@ public class MainActivity extends AppCompatActivity {
                                 builder.show();
                             });
 
-                            // Set grid layout params for 2 columns
-                            GridLayout.LayoutParams params = new GridLayout.LayoutParams();
-                            params.width = 0;
-                            params.height = GridLayout.LayoutParams.WRAP_CONTENT;
-                            params.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
-                            params.setMargins(8, 8, 8, 8);
-                            cardView.setLayoutParams(params);
+                            LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(
+                                    0,
+                                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                                    1f
+                            );
+                            cardParams.setMargins(8, 8, 8, 8);
+                            cardView.setLayoutParams(cardParams);
 
-                            gridLayout.addView(cardView);
+                            if (currentRow != null) {
+                                currentRow.addView(cardView);
+                            }
                         }
                     }
                 });
@@ -208,10 +218,6 @@ public class MainActivity extends AppCompatActivity {
         String phoneNumber = (number != null && !number.isEmpty()) ? number : getString(R.string.phone_number_default);
         Intent phoneIntent = new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + phoneNumber));
         startActivity(phoneIntent);
-    }
-
-    public void dialPhoneNumber(View view) {
-        dialPhoneNumber(getString(R.string.phone_number_default));
     }
 
     @Override

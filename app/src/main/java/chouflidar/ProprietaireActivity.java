@@ -28,7 +28,7 @@ import java.util.Calendar;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class HomesteadActivity extends AppCompatActivity {
+public class ProprietaireActivity extends AppCompatActivity {
 
     private EditText editTextCIN;
     private EditText editTextPrice;
@@ -39,6 +39,7 @@ public class HomesteadActivity extends AppCompatActivity {
     private EditText editTextCity;
     private RadioGroup radioGroupRooms;
     private ImageView imageViewPhoto;
+    private Button buttonSubmit;
 
     private String photoUriString = "";
     private long editId = -1;
@@ -65,7 +66,7 @@ public class HomesteadActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_homestead);
+        setContentView(R.layout.activity_proprietaire);
 
         Toolbar toolbar = findViewById(R.id.toolbar);
         if (toolbar != null) {
@@ -85,7 +86,7 @@ public class HomesteadActivity extends AppCompatActivity {
         imageViewPhoto = findViewById(R.id.imageViewPhoto);
 
         Button buttonPickPhoto = findViewById(R.id.buttonPickPhoto);
-        Button buttonSubmit = findViewById(R.id.buttonSubmit);
+        buttonSubmit = findViewById(R.id.buttonSubmit);
         Button buttonList = findViewById(R.id.buttonList);
 
         editTextPostulationDate.setOnClickListener(v -> showDatePicker());
@@ -95,7 +96,7 @@ public class HomesteadActivity extends AppCompatActivity {
             imagePickerLauncher.launch(intent);
         });
 
-        // Check if opened in Edit Mode
+
         if (getIntent() != null && getIntent().hasExtra("EXTRA_EDIT_ID")) {
             editId = getIntent().getLongExtra("EXTRA_EDIT_ID", -1);
             if (editId > 0) {
@@ -123,7 +124,7 @@ public class HomesteadActivity extends AppCompatActivity {
                         imageViewPhoto.setImageURI(Uri.parse(photoUriString));
                         imageViewPhoto.setVisibility(View.VISIBLE);
                     } catch (Exception e) {
-                        // ignore URI parse error
+
                     }
                 }
                 buttonSubmit.setText(R.string.update);
@@ -139,7 +140,7 @@ public class HomesteadActivity extends AppCompatActivity {
         });
 
         buttonList.setOnClickListener(v -> {
-            Intent intent = new Intent(HomesteadActivity.this, MainActivity.class);
+            Intent intent = new Intent(ProprietaireActivity.this, MainActivity.class);
             startActivity(intent);
         });
     }
@@ -156,7 +157,7 @@ public class HomesteadActivity extends AppCompatActivity {
             }
             return Uri.fromFile(file).toString();
         } catch (Exception e) {
-            Log.e("HomesteadActivity", "Erreur copie photo", e);
+            Log.e("ProprietaireActivity", "Erreur copie photo", e);
             return uri.toString();
         }
     }
@@ -243,7 +244,7 @@ public class HomesteadActivity extends AppCompatActivity {
                     if (!isFinishing() && !isDestroyed()) {
                         if (res != -1) {
                             Toast.makeText(this, getString(R.string.inserted_success), Toast.LENGTH_SHORT).show();
-                            Intent intent = new Intent(HomesteadActivity.this, MainActivity.class);
+                            Intent intent = new Intent(ProprietaireActivity.this, MainActivity.class);
                             startActivity(intent);
                             finish();
                         } else {
@@ -277,7 +278,7 @@ public class HomesteadActivity extends AppCompatActivity {
                     if (!isFinishing() && !isDestroyed()) {
                         if (count > 0) {
                             Toast.makeText(this, getString(R.string.updated_success), Toast.LENGTH_SHORT).show();
-                            Intent intent = new Intent(HomesteadActivity.this, MainActivity.class);
+                            Intent intent = new Intent(ProprietaireActivity.this, MainActivity.class);
                             startActivity(intent);
                             finish();
                         } else {
